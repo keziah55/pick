@@ -289,9 +289,10 @@ def _format_patch_value(value: str, name: str, model_class: type):
 
 def item_patch_equal(item, patch) -> bool:
     """Return True if all values in `patch` dict are the same as equivalent `item` fields."""
+
     for key, value in patch.items():
         item_key = _patch_to_model_map.get(key, key)
-        db_value = getattr(item, item_key)
+        orig_db_value = db_value = getattr(item, item_key)
 
         if key == "colour":
             # colour is string in patch/IMDb data, but bool in DB
@@ -315,7 +316,9 @@ def item_patch_equal(item, patch) -> bool:
             value = set(value)
 
         if db_value != value:
+            logger.info(f"item_patch_equal returning False: {key=}, {item_key=}, {value=}, {db_value=}, {orig_db_value=}")
             return False
+
     return True
 
 
