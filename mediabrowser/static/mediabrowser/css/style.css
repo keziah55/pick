@@ -77,11 +77,11 @@ a:active {
 } 
 
 input[type=text] {
-  background-color: var(--background2);
+  background-color: var(--background);
   color: var(--foreground);
   width: 40%;
   font-size: 16pt;
-  border: var(--foreground3);
+  border: var(--foreground-3);
   border-radius: 5px;
   outline: none;
   box-shadow: none;
@@ -210,4 +210,39 @@ input[type=image] {
   left: 135px;
   bottom: 3px;
   position: absolute;
+}
+
+.tag {
+  border: solid var(--foreground-2);
+  border-radius: 5px;
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.tag-link {
+  font-size: 0.75em;
+  color: var(--foreground-2);
+  text-decoration: none;
+}
+
+/* unvisited link */
+.tag-link:link {
+  color: var(--foreground-2);
+}
+
+/* visited link */
+.tag-link:visited {
+  color: var(--foreground-2);
+}
+
+/* mouse over link */
+.tag-link:hover {
+  color: var(--foreground-2);
+}
+
+/* selected link */
+.tag-link:active {
+  color: var(--foreground-2);
 }
