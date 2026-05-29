@@ -4,7 +4,7 @@
 Utility functions and imports that may be useful in an interactive session.
 """
 
-from mediabrowser.models import VisionItem, Genre, Keyword, Person, MediaItem, VisionSeries
+from mediabrowser.models import VisionItem, Genre, Keyword, Person, MediaItem, VisionSeries, Tag
 
 
 def search_items(s: str):
@@ -38,4 +38,5 @@ __all__ = [
     "MediaItem",
     "search_items",
     "VisionSeries",
+    "Tag",
 ]

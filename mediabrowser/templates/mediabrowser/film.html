@@ -29,6 +29,13 @@
             <!-- -->
             
             <p>{% if film.media_type == 'SERIES' %} {{ film.runtime }} - {{ film.runtime_max }}{% else %}{{ film.runtime }}{% endif %} minutes</p>
+
+            <p> TAGS</p>
+            <p>{% for tag in film.tags.all %}
+                <a href="{% url 'pick:view_tag' tag.pk %}">{{ tag.name }}</a>
+                {% endfor %}
+            </p>
+
         </div>
         
         <div class="rating">

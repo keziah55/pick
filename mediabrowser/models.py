@@ -51,8 +51,8 @@ class Keyword(models.Model):
         return f"{self.name}"
 
 
-class Tag(BaseSlug):
-    name = models.CharField(max_length=200, primary_key=True, unique=True)
+class Tag(models.Model):
+    name = models.CharField(max_length=200, unique=True)
 
     def __str__(self):
         return f"{self.name}"
@@ -81,7 +81,7 @@ class MediaItem(BaseSlug):
     img = models.CharField(max_length=500)  # url to image
     local_img = models.ImageField(null=True)
     media_type = models.CharField(max_length=50, choices=MEDIA_TYPE_CHOICES)
-    tags = SortedManyToManyField(Tag, related_name="tags")
+    tags = models.ManyToManyField(Tag)
 
     def __str__(self):
         return f"{self.title} ({self.year})"

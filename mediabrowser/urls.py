@@ -13,6 +13,7 @@ urlpatterns = [
     path("person/<int:person>", views.view_person, name="view_person"),
     path("visionitem/<int:pk>", views.view_visionitem, name="view_visionitem"),
     path("rating/<int:rating>", views.view_user_rating, name="view_user_rating"),
+    path("tags/<int:pk>", views.view_tag, name="view_tag"),
 ]
 
 # Serving the media files in development mode
