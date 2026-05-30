@@ -32,7 +32,7 @@
 
             <div class="tag-list">
                 <p>{% for tag in film.tags.all %}
-                    <div class="tag"><a class="tag-link" href="{% url 'pick:view_tag' tag.pk %}">{{ tag.name }}</div></a>
+                    <div class="tag"><a class="tag-link" href="{% url 'pick:view_tag' tag.pk %}">{{ tag.display_name }}</div></a>
                     {% endfor %}
                 </p>
             </div>

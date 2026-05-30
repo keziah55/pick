@@ -52,10 +52,25 @@ class Keyword(models.Model):
 
 
 class Tag(models.Model):
+
+    _display_name_max_size = 65
+
     name = models.CharField(max_length=200)
 
     def __str__(self):
         return f"{self.name}"
+
+    @property
+    def display_name(self) -> str:
+        """Return `name` string of up to 50 characters."""
+
+        name_str = str(self.name)
+        if len(name_str) <= self._display_name_max_size:
+            return name_str
+        else:
+            suffix = "..."
+            i = self._display_name_max_size - len(suffix)
+            return name_str[:i] + suffix
 
 
 class MediaItem(BaseSlug):
