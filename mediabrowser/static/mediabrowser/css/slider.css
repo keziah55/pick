@@ -5,6 +5,8 @@
   --foreground-2: #f0b505;
   --foreground-3: #056bf0;
   --foreground-4: #05329a;
+  --foreground-5: #677c95;
+  --none-colour: #000000;
 }
 input[type='range'] {
   width: 210px;

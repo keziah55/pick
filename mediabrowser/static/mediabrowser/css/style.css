@@ -5,6 +5,7 @@
   --foreground-2: #f0b505;
   --foreground-3: #056bf0;
   --foreground-4: #05329a;
+  --foreground-5: #677c95;
   --none-colour: #000000;
 }
 
@@ -213,7 +214,7 @@ input[type=image] {
 }
 
 .tag {
-  border: solid var(--foreground-2);
+  border: solid var(--foreground-5);
   border-radius: 5px;
   padding-left: 1%;
   padding-right: 1%;
@@ -223,26 +224,26 @@ input[type=image] {
 
 .tag-link {
   font-size: 0.75em;
-  color: var(--foreground-2);
+  color: var(--foreground-5);
   text-decoration: none;
 }
 
 /* unvisited link */
 .tag-link:link {
-  color: var(--foreground-2);
+  color: var(--foreground-5);
 }
 
 /* visited link */
 .tag-link:visited {
-  color: var(--foreground-2);
+  color: var(--foreground-5);
 }
 
 /* mouse over link */
 .tag-link:hover {
-  color: var(--foreground-2);
+  color: var(--foreground-5);
 }
 
 /* selected link */
 .tag-link:active {
-  color: var(--foreground-2);
+  color: var(--foreground-5);
 }
