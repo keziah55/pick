@@ -165,7 +165,7 @@ class MediaInfoProcessor:
         try:
             movie: MovieDetail = imdbinfo.get_movie(imdb_id_to_str(media_id))
         except Exception as err:
-            logger.warning(f"imdbinfo.get_movie({media_id=}) raised error: {err}")
+            logger.error(f"imdbinfo.get_movie({media_id=}) raised error: {err}")
             return None
         else:
             logger.info(f"Got {movie} by ID {media_id} from imdbinfo")

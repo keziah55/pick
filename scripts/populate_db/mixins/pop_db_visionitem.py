@@ -33,6 +33,8 @@ class PopulateDBVisionItemMixin(object):
 
         self._waiting_for_alt_versions: list[tuple[VisionItem, str]] = []
 
+        self._error_counter = 0
+
     def _add_to_db(self, filename: Path, media_info: MediaInfo) -> VisionItem:
         """
         Create a `VisionItem` in the database for `media_info`.
@@ -232,6 +234,7 @@ class PopulateDBVisionItemMixin(object):
         )
         self._imdb_time += time.monotonic() - t0
         if ret is None:
+            self._error_counter += 1
             logger.warning(f"Could not get media info for {title=} {patch=}")
         return ret
 
@@ -303,6 +306,8 @@ class PopulateDBVisionItemMixin(object):
         self._check_alt_versions()
 
         self._write(f"Updated {count} records")
+        if self._error_counter > 0:
+            self._write(f"{self._error_counter} errors. Check logs for more info")
         return count
 
     def _update_item(self, file: Path, info: dict[str:Any]) -> bool:
