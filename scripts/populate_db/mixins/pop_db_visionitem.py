@@ -330,7 +330,11 @@ class PopulateDBVisionItemMixin(object):
             info["digital"] = False
 
         if (media_info := self._get_movie(file.stem, patch=info)) is not None:
-            self._add_to_db(file, media_info)
+            try:
+                self._add_to_db(file, media_info)
+            except Exception as exc:
+                logger.error(f"Error when adding item '{media_info}' to DB")
+                raise Exception(f"Error when adding item '{media_info}' to DB: ") from exc
             logger.info(f"Updated {file} in DB")
             return True
 
