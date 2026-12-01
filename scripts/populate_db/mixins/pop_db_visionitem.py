@@ -307,7 +307,7 @@ class PopulateDBVisionItemMixin(object):
 
         self._write(f"Updated {count} records")
         if self._error_counter > 0:
-            self._write(f"Items failed: {self._error_counter}: Check logs for more info")
+            self._write(f"Error count: {self._error_counter}. Check logs for more info")
         return count
 
     def _update_item(self, file: Path, info: dict[str:Any]) -> bool:
