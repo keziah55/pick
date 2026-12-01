@@ -2,6 +2,7 @@ from typing import NamedTuple, Optional, Union
 import imdbinfo
 from imdbinfo.models import CastMember, PersonDetail, Person as IMDbPerson
 from .utils import imdb_id_to_str
+from .exceptions import PickException
 
 
 class PersonInfo(NamedTuple):
@@ -31,14 +32,14 @@ def _name_to_id(name: str) -> str:
 
     Raises
     ------
-    RuntimeError
+    PickException
         If searching for the person's name returned no values.
     """
 
     if not _is_id_str(name):
         people = imdbinfo.search_title(name).names
         if len(people) == 0:
-            raise RuntimeError(f"Could not find IMDb ID for person '{name}'")
+            raise PickException(f"Could not find IMDb ID for person '{name}'")
         name = people[0].id
     return name
 

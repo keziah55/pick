@@ -9,10 +9,10 @@ from ..read_data_files import item_patch_equal, make_combined_dict
 from ..person_info import PersonInfo
 from ..media_info import MediaInfo
 from ..logger import get_logger
+from ..exceptions import PickException
 
 from django.core.exceptions import ObjectDoesNotExist
 from mediabrowser.models import VisionItem, Person
-
 
 logger = get_logger()
 
@@ -113,6 +113,8 @@ class PopulateDBVisionItemMixin(object):
                 if isinstance(value, PersonInfo):
                     # PersonInfo.id is primary key for Person models
                     value, person_name, person_alias = value
+                else:
+                    person_name, person_alias = None, None
 
                 try:
                     # get ref if it exists
@@ -160,7 +162,9 @@ class PopulateDBVisionItemMixin(object):
             if len(ref_items) == 0:
                 # ref_film doesn't exist (yet) so add to _waiting_for_alt_versions
                 self._waiting_for_alt_versions.append((item, ref_film))
-                logger.info(f"Alt version '{ref_film}' for {item} doesn't exist yet; added to list")
+                logger.info(
+                    f"Alt version '{ref_film}' for {item} doesn't exist yet; added to list"
+                )
             elif len(ref_items) > 1:
                 warnings.warn(
                     f"Multiple objects with filename '{ref_film}' in database", UserWarning
@@ -257,7 +261,9 @@ class PopulateDBVisionItemMixin(object):
             The number of records updated
         """
         if films_txt is None and patch_csv is None:
-            raise ValueError("Please specify films file and/or patch file when calling `update`")
+            raise ValueError(
+                "Please specify films file and/or patch file when calling `update`"
+            )
 
         dct = make_combined_dict(films_txt, patch_csv, description_csv)
 
@@ -303,7 +309,15 @@ class PopulateDBVisionItemMixin(object):
         """
         Update or create DB item for the given `file` and `info`.
 
-        Return True if an item was created/updated; otherwise False.
+        Returns
+        -------
+        bool
+            True if an item was created/updated; otherwise False.
+
+        Raises
+        ------
+        PickException
+            If adding item to DB failed.
         """
 
         item = VisionItem.objects.using(self._database).filter(filename=file)
@@ -334,7 +348,7 @@ class PopulateDBVisionItemMixin(object):
                 self._add_to_db(file, media_info)
             except Exception as exc:
                 logger.error(f"Error when adding item '{media_info}' to DB")
-                raise Exception(f"Error when adding item '{media_info}' to DB") from exc
+                raise PickException(f"Error when adding item '{media_info}' to DB") from exc
             logger.info(f"Updated {file} in DB")
             return True
 
