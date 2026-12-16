@@ -9,7 +9,7 @@ from imdbinfo.models import MovieBriefInfo, MovieDetail, SearchResult
 from mediabrowser.views.utils import get_match
 from .read_data_files import read_physical_media_csv, read_alias_csv
 from .person_info import make_personinfo, PersonInfo
-from .utils import imdb_id_to_str
+from .utils import imdb_id_to_str, verify_url
 
 logger = logging.getLogger("populate_db")
 
@@ -327,7 +327,16 @@ class MediaInfoProcessor:
         if "_V1_" in image_url:
             head, tail = image_url.split("_V1_")
             if tail:
-                image_url = head + "_V1_FMjpg_UX1000_.jpg"
+                _image_url = head + "_V1_FMjpg_UX1000_.jpg"
+                if verify_url(_image_url):
+                    image_url = _image_url
+                else:
+                    logger.warning(
+                        f"Verify modified url '{_image_url}' failed. Trying unmodified url..."
+                    )
+                    if not verify_url(image_url):
+                        logger.warning(f"Verify unmodified url '{image_url}' failed")
+                        image_url = None
 
         local_img_url = patch.get("local_img", None)
 
