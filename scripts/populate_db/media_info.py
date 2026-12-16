@@ -11,7 +11,6 @@ from .read_data_files import read_physical_media_csv, read_alias_csv
 from .person_info import make_personinfo, PersonInfo
 from .utils import imdb_id_to_str
 
-
 logger = logging.getLogger("populate_db")
 
 
@@ -76,7 +75,14 @@ class MediaInfoProcessor:
         )
         self._aliases = read_alias_csv(alias_csv) if alias_csv is not None else {}
 
-        self._media_types = ["movie", "short", "tvSeries", "tvSeriesEpisode", "tvMovie"]
+        self._media_types = [
+            "movie",
+            "short",
+            "tvSeries",
+            "tvSeriesEpisode",
+            "tvMovie",
+            "video",
+        ]
 
     def get_media_info(
         self, patch: Optional[dict] = None, title: Optional[str] = None, item_type="film"
